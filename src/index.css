@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  @apply bg-light text-dark font-sans antialiased;
+  margin: 0;
+  /* `clip`, not `hidden`. `overflow-x: hidden` on `body` computes `overflow-y`
+     to `auto`, which makes body a scroll container that is never the one being
+     scrolled — and every `position: sticky` descendant then resolves against
+     that non-scrolling scrollport and silently fails, scrolling with the page
+     instead of pinning. `clip` suppresses horizontal overflow exactly the same
+     way without creating a scroll container, so sticky keeps working — which
+     is what any pinned section on the site depends on. Nothing else about the
+     horizontal clamp changes. */
+  overflow-x: clip;
+}
+
+/* The landing page's palette ("Cinema": the intro film behind the fold, ink
+   around it). The values live HERE rather than as literals in
+   `tailwind.config.js` because a stylesheet hot-reloads and a Tailwind config
+   does not — editing a colour in the config leaves a running dev server serving
+   CSS built from the old one, and every class that names the changed token
+   silently renders as nothing. That failure looks like a design bug (dark type
+   on a dark page) and cost two rounds of review to diagnose. The config now
+   maps `prebook-film`, `prebook-bone` and the rest onto these variables, so
+   retuning any of them is a stylesheet edit that reloads on save.
+
+   Adding a NEW token name still means a config change and a dev-server
+   restart — the names below are the whole set the page uses. */
+:root {
+  --pb-film: #0c0e11;
+  --pb-film-soft: #14171b;
+  --pb-panel: #1b1f25;
+  --pb-bone: #f2f3f5;
+  --pb-ash: #a7adb6;
+  --pb-ash-dim: #7c838d;
+  --pb-glass: rgba(18, 21, 26, 0.72);
+  --pb-glass-edge: rgba(242, 243, 245, 0.14);
+  --pb-line: rgba(242, 243, 245, 0.12);
+  --pb-line-strong: rgba(242, 243, 245, 0.22);
+
+  /* The one light surface on the page: the "What is CREM" slab. Its own ramp,
+     not the ink one inverted — a light panel needs a warmer, tighter set than
+     the greys that read well on black, or it looks like a screenshot of a
+     different site pasted in. Text on it is graphite, never the page's bone. */
+  --pb-slab-top: #ffffff;
+  --pb-slab-bottom: #dfe3e8;
+  --pb-slab-ink: #14171c;
+  --pb-slab-body: #4c535d;
+  /* Darker than a light-page 'faint' usually goes: these are 9.5-10px
+     uppercase mono labels, and at that size #7D848E on white lands around
+     4:1 — under AA for small text. */
+  --pb-slab-faint: #666d77;
+  --pb-slab-line: rgba(20, 23, 28, 0.1);
+  --pb-slab-card: rgba(255, 255, 255, 0.72);
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
